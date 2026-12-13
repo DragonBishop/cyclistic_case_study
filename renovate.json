@@ -1,23 +1,42 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":semanticCommits", "helpers:pinGitHubActionDigests", "group:allNonMajor"],
+  "extends": ["config:recommended", ":semanticCommits", ":semanticCommitTypeAll(build)", "helpers:pinGitHubActionDigests"],
   "schedule": ["before 6am on monday"],
   "timezone": "America/New_York",
+  "separateMajorMinor": false,
+  "commitBodyTable": true,
   "minimumReleaseAge": "7 days",
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 6am on monday"]
+    "schedule": ["before 6am on the first day of the month"]
   },
   "pre-commit": {
     "enabled": true
   },
+  "copier": {
+    "enabled": false
+  },
   "packageRules": [
     {
-      "description": "One weekly PR for all GitHub Actions updates, including majors and digests",
-      "matchManagers": ["github-actions"],
-      "groupName": "GitHub Actions",
-      "groupSlug": "github-actions",
-      "separateMajorMinor": false
+      "description": "Group tooling updates, including majors and digests",
+      "matchPackageNames": ["*"],
+      "groupName": "tooling"
+    },
+    {
+      "description": "Base dependencies are updated in the Copier template and flow downstream with copier update",
+      "matchDepNames": [
+        "ipykernel", "nbwipers", "prek", "pytest", "pytest-cov", "ruff",
+        "pre-commit/pre-commit-hooks", "astral-sh/ruff-pre-commit", "rvben/rumdl-pre-commit"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Template workflows are updated in the Copier template and flow downstream with copier update",
+      "matchFileNames": [
+        ".github/workflows/lint.yml", ".github/workflows/tests.yml", ".github/workflows/release.yml",
+        ".github/workflows/semgrep.yml", ".github/workflows/publish.yml", ".github/workflows/image.yml"
+      ],
+      "enabled": false
     },
     {
       "description": "Python patch releases only; move to a new 3.x by hand once deps support it",

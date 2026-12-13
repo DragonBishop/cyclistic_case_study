@@ -27,13 +27,13 @@ dynamic = ["version"]
 
 [dependency-groups]
 dev = [
-  "pytest>=9.1.1",
+  "pytest>=9.2.0",
   "pytest-cov>=7.1.0",
   "nbwipers>=0.7.2",
-  "prek>=0.5.7",
+  "prek>=0.6.0",
 ]
 lint = [
-  "ruff>=0.17.2",
+  "ruff>=0.17.6",
 ]
 
 [build-system]

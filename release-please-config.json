@@ -3,6 +3,7 @@
   "release-type": "python",
   "include-component-in-tag": false,
   "skip-changelog": true,
+  "bump-minor-pre-major": true,
   "extra-files": ["src/cyclistic_case_study/__init__.py"],
   "packages": {
     ".": {}
