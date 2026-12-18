@@ -23,18 +23,10 @@
       "groupName": "tooling"
     },
     {
-      "description": "Base dependencies are updated in the Copier template and flow downstream with copier update",
-      "matchDepNames": [
-        "ipykernel", "nbwipers", "prek", "pytest", "pytest-cov", "ruff",
-        "pre-commit/pre-commit-hooks", "astral-sh/ruff-pre-commit", "rvben/rumdl-pre-commit"
-      ],
-      "enabled": false
-    },
-    {
-      "description": "Template workflows are updated in the Copier template and flow downstream with copier update",
-      "matchFileNames": [
-        ".github/workflows/lint.yml", ".github/workflows/tests.yml", ".github/workflows/release.yml",
-        ".github/workflows/semgrep.yml", ".github/workflows/publish.yml", ".github/workflows/image.yml"
+      "description": "Base dependencies and template workflows are updated in the Copier template and flow downstream with copier update",
+      "matchJsonata": [
+        "depName in ['ipykernel', 'nbwipers', 'prek', 'pytest', 'pytest-cov', 'ruff', 'pre-commit/pre-commit-hooks', 'astral-sh/ruff-pre-commit', 'rvben/rumdl-pre-commit']",
+        "packageFile in ['.github/workflows/lint.yml', '.github/workflows/tests.yml', '.github/workflows/release.yml', '.github/workflows/semgrep.yml', '.github/workflows/publish.yml', '.github/workflows/image.yml']"
       ],
       "enabled": false
     },

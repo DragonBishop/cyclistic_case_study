@@ -3,6 +3,10 @@ name: tests
 on:
   workflow_dispatch:
   pull_request:
+    # Release PRs start with a version-only push
+    paths-ignore:
+      - .github/.release-please-manifest.json
+      - src/*/__init__.py
   # push:
   #   branches: [main]
 permissions:
@@ -21,7 +25,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
-          RELEASE_FILES: '\.release-please-manifest\.json|CHANGELOG\.md|src/cyclistic_case_study/__init__\.py'
+          RELEASE_FILES: '\.github/\.release-please-manifest\.json|CHANGELOG\.md|src/cyclistic_case_study/__init__\.py'
         run: |
           other_files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename' | grep -v -x -E "$RELEASE_FILES" || true)
           echo "skip=$([ -z "$other_files" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
