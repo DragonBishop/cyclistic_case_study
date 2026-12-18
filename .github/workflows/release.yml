@@ -51,10 +51,12 @@ jobs:
         with:
           client-id: ${{ secrets.RELEASE_PLEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         id: release
         with:
           token: ${{ steps.app-token.outputs.token }}
+          config-file: .github/release-please-config.json
+          manifest-file: .github/.release-please-manifest.json
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: ${{ steps.release.outputs.prs_created == 'true' }}
         with:
@@ -63,10 +65,11 @@ jobs:
           fetch-depth: 0
       - id: version
         if: ${{ steps.release.outputs.prs_created == 'true' }}
-        run: echo "tag=v$(jq -r '."."' .release-please-manifest.json)" >> "$GITHUB_OUTPUT"
+        run: echo "tag=v$(jq -r '."."' .github/.release-please-manifest.json)" >> "$GITHUB_OUTPUT"
       - uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         if: ${{ steps.release.outputs.prs_created == 'true' }}
         with:
+          config: .github/cliff.toml
           args: --tag ${{ steps.version.outputs.tag }} -o CHANGELOG.md --github-repo ${{ github.repository }}
       - if: ${{ steps.release.outputs.prs_created == 'true' }}
         run: |
@@ -82,6 +85,7 @@ jobs:
       - uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         if: ${{ steps.release.outputs.release_created }}
         with:
+          config: .github/cliff.toml
           args: --latest --strip all -o release-notes.md --github-repo ${{ github.repository }}
       - if: ${{ steps.release.outputs.release_created }}
         env:
