@@ -1,8 +1,8 @@
 # Changes here will be overwritten by Copier
-_commit: v2.7.0
+_commit: v2.8.0
 _src_path: https://github.com/DragonBishop/python-copier-template-ds.git
 project_name: Cyclistic Case Study
-python_version: 3.14.7
+python_version: 3.14.11
 structure:
 - data
 - visualization

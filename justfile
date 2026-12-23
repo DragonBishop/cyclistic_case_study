@@ -15,7 +15,7 @@ setup: install git-setup
 test-cov:
   uv run pytest --cov=src/cyclistic_case_study --cov-report=lcov:lcov.info --cov-report=term-missing --cov-report html --cov-report xml
 
-# update packages and uv lock file
+# update packages and lockfiles
 update:
   uv sync -U --all-groups --all-extras --inexact
 

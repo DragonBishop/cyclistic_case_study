@@ -2,7 +2,7 @@
 name = "cyclistic_case_study"
 description = "The Cyclistic data analysis uses Python (dependencies below), PostgreSQL/PostGIS, and VS Code. A Zotero-managed bibliography file is included for managing citations."
 readme = "README.md"
-requires-python = ">=3.14.7"
+requires-python = ">=3.14.11"
 authors = [{ name = "DragonBishop", email = "276789280+DragonBishop@users.noreply.github.com" }]
 license = "MIT"
 classifiers = [
