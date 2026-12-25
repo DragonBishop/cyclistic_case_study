@@ -57,7 +57,7 @@ class PGISConnector:
 if __name__ == "__main__":
     connector = PGISConnector()
     df = connector.query_postgis(
-        query_path="src/data/example_query.sql",
+        query_path="src/cyclistic_case_study/data/example-query.sql",
         geom_col="start_coordinates",
     )
     print(df.head())

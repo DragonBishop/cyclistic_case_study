@@ -25,12 +25,12 @@ The dataset used in this project is provided by the original data owner and is s
 ```text
 ├── justfile                        # Command runner recipes (setup, tests, etc.)
 ├── notebooks                       # Jupyter notebooks for each analysis step (data cleaning, exploration, statistics, mapping, etc.)
-│   └── cyclistic_data_analysis_notebook.ipynb
+│   └── cyclistic-data-analysis-notebook.ipynb
 ├── pyproject.toml                  # Configuration file for project and dependency management
 ├── reports                         # Final outputs and reports summarizing the findings
 │   ├── REPORT.md                   # Full write-up: summary, methodology, findings
-│   ├── cleaning_log.md             # Running log of data-cleaning decisions
-│   └── bibliography_cyclistic.bib  # Zotero-exported bibliography for citations used in the reports
+│   ├── cleaning-log.md             # Running log of data-cleaning decisions
+│   └── bibliography-cyclistic.bib  # Zotero-exported bibliography for citations used in the reports
 ├── src
 │   ├── data                        # SQL scripts and the database query engine (connectors, cleaning, aggregation)
 │   └── visualization                # Scripts to create exploratory and results-oriented visualizations
@@ -82,14 +82,14 @@ Optionally install PostgreSQL and enable the PostGIS extension. Create a databas
 
 ## Usage
 
-- **Running notebooks:** Launch JupyterLab or use VS Code's Jupyter interface. Open the notebooks in the `notebooks/` folder to run the analysis step by step. The Data Wrangler extension can be launched from a notebook to interactively clean and transform DataFrames.
-- **Data and Results:** Sample data is not included in the repository. You must import the Cyclistic/Divvy trip datasets into your Postgres database or load CSV files as needed. The notebooks assume data tables (with geographic columns) are available in the database. Use GeoPandas to run spatial queries or visualize geospatial data (station locations, city map, etc.). The SQL scripts and query engine used to build and query the cleaned dataset live in `src/data/`.
-- **Visualizations:** Analysis and charts are created using Matplotlib and Plotly. The notebook code will generate figures based on the data. (Visual outputs are not stored in this repo by default – they can be saved to files or included in reports later.)
-- **Citations:** `reports/bibliography_cyclistic.bib` contains the project's bibliography and can be managed using Zotero or imported into another citation management tool. When writing analysis in notebooks or preparing reports, cite sources using the citation keys in this file. If using the JupyterLab Citation Manager, it will automatically sync with your Zotero library and format citations/bibliography.
+* **Running notebooks:** Launch JupyterLab or use VS Code's Jupyter interface. Open the notebooks in the `notebooks/` folder to run the analysis step by step. The Data Wrangler extension can be launched from a notebook to interactively clean and transform DataFrames.
+* **Data and Results:** Sample data is not included in the repository. You must import the Cyclistic/Divvy trip datasets into your Postgres database or load CSV files as needed. The notebooks assume data tables (with geographic columns) are available in the database. Use GeoPandas to run spatial queries or visualize geospatial data (station locations, city map, etc.). The SQL scripts and query engine used to build and query the cleaned dataset live in `src/data/`.
+* **Visualizations:** Analysis and charts are created using Matplotlib and Plotly. The notebook code will generate figures based on the data. (Visual outputs are not stored in this repo by default – they can be saved to files or included in reports later.)
+* **Citations:** `reports/bibliography-cyclistic.bib` contains the project's bibliography and can be managed using Zotero or imported into another citation management tool. When writing analysis in notebooks or preparing reports, cite sources using the citation keys in this file. If using the JupyterLab Citation Manager, it will automatically sync with your Zotero library and format citations/bibliography.
 
 ## Methodology
 
-Data moves from Excel (initial exploration) into a PostgreSQL/PostGIS database (cleaning, aggregation, and geospatial processing), then into Python/GeoPandas for statistical analysis and visualization. See `reports/REPORT.md` for the full methodology write-up and `reports/cleaning_log.md` for the detailed, dated log of cleaning decisions.
+Data moves from Excel (initial exploration) into a PostgreSQL/PostGIS database (cleaning, aggregation, and geospatial processing), then into Python/GeoPandas for statistical analysis and visualization. See `reports/REPORT.md` for the full methodology write-up and `reports/cleaning-log.md` for the detailed, dated log of cleaning decisions.
 
 ## Results
 
